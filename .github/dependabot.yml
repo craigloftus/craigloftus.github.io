@@ -1,0 +1,11 @@
+# Keep the GitHub Actions used by the deploy workflow current. Hugo itself is
+# pinned via HUGO_VERSION in .github/workflows/hugo.yml and bumped by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
