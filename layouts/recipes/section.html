@@ -1,0 +1,12 @@
+{{ define "main" }}
+  <section class="card">
+    <h2 class="card-title">{{ .Title }}</h2>
+    <div class="card-body">
+      <ul class="columns">
+        {{ range .Pages.ByTitle }}
+          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{ end }}
+      </ul>
+    </div>
+  </section>
+{{ end }}

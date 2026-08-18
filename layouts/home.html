@@ -1,0 +1,6 @@
+{{ define "main" }}
+  {{ range first 3 (where site.RegularPages "Section" "blog") }}
+    {{ partial "post-card.html" . }}
+  {{ end }}
+  <p class="more"><a href="{{ (site.GetPage "/blog").RelPermalink }}">Older posts →</a></p>
+{{ end }}

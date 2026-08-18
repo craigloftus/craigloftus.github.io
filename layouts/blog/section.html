@@ -1,0 +1,5 @@
+{{ define "main" }}
+  {{ range .Pages }}
+    {{ partial "post-card.html" . }}
+  {{ end }}
+{{ end }}

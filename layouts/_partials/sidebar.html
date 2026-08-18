@@ -1,0 +1,27 @@
+{{- $current := . -}}
+<aside class="sidebar">
+  <nav class="card" aria-label="Site menu">
+    <h2 class="card-title">Menu</h2>
+    <ul class="menu">
+      {{- range site.Sections }}
+      <li><a href="{{ .RelPermalink }}"{{ if or (eq $current.Section .Section) (eq $current .) }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
+      {{- end }}
+      <li><a href="{{ site.Params.photosURL }}" rel="me">Photos</a></li>
+    </ul>
+  </nav>
+
+  <section class="card">
+    <h2 class="card-title">Page info</h2>
+    <dl class="page-info">
+      <dt>Licence</dt>
+      <dd>
+        2006–{{ site.Lastmod.Year }} {{ site.Params.author }}<br>
+        <a rel="license" href="https://creativecommons.org/licenses/by-sa/3.0/deed.en_GB">Some rights reserved</a>
+      </dd>
+      <dt>Last updated</dt>
+      <dd><time datetime="{{ site.Lastmod.Format "2006-01-02" }}">{{ site.Lastmod | time.Format ":date_long" }}</time></dd>
+      <dt>Feed</dt>
+      <dd><a href="{{ (site.Home.OutputFormats.Get "rss").RelPermalink }}">RSS</a></dd>
+    </dl>
+  </section>
+</aside>

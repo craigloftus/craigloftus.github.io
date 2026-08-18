@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <p class="site-title"><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a></p>
+  </header>
+
+  <p class="tagline">{{ .Description | default site.Params.description }}</p>
+
+  <div class="layout">
+    <main id="content" class="primary">
+      {{ block "main" . }}{{ end }}
+    </main>
+
+    {{ partial "sidebar.html" . }}
+  </div>
+</body>
+</html>

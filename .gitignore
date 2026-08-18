@@ -1,4 +1,11 @@
-_site
-node_modules/
-bower_components/
+# Hugo build output
+public/
+resources/_gen/
+.hugo_build.lock
+
+# Editor / OS
 *.swp
+.DS_Store
+
+# Local tooling
+.claude/

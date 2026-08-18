@@ -1,0 +1,46 @@
+baseURL = "https://craigloftus.github.io/"
+locale = "en-GB"
+title = "Craig in feed form"
+timeZone = "Europe/London"
+
+# lastmod (and "last updated" in the footer) come from git history rather than
+# the build clock. The Actions workflow checks out with fetch-depth: 0 for this.
+enableGitInfo = true
+enableRobotsTXT = true
+
+# Tags are stored in front matter but we don't (yet) generate /tags/ pages;
+# with ~30 posts they would be very thin. Remove these two lines to enable.
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  description = "The personal website of Craig Loftus: an occasional blog and a small collection of recipes."
+  author = "Craig Loftus"
+  photosURL = "https://flickr.com/photos/craigloftus/"
+
+# Preserve the URLs of the old Jekyll site (permalink: /:title) — every
+# post/recipe lives at the site root, keyed on its filename.
+[permalinks]
+  [permalinks.page]
+    blog = "/:contentbasename/"
+    recipes = "/:contentbasename/"
+
+[taxonomies]
+  tag = "tags"
+
+[markup]
+  [markup.goldmark.renderer]
+    # A few older posts contain hand-written HTML tables.
+    unsafe = true
+  [markup.highlight]
+    style = "github"
+    noClasses = true
+
+[outputs]
+  home = ["html", "rss"]
+  section = ["html"] # the blog section opts back into RSS in its _index.md
+
+[minify]
+  minifyOutput = true
+
+[services.rss]
+  limit = 20
