@@ -1,0 +1,23 @@
+# Design variant 5 — overlays variants/5/{layouts,assets} on top of the
+# name: Soft Bento — warm light tinted tiles, rounded, Fraunces + Figtree
+# base site. Build with: hugo --config hugo.toml,variants/5/hugo.toml
+[module]
+  [[module.mounts]]
+    source = "variants/5/layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  # NB: for layouts the FIRST mount wins; for assets the LAST mount wins.
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "variants/5/assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "static"
+    target = "static"

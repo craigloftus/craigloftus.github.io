@@ -1,0 +1,23 @@
+# Design variant 1 — overlays variants/1/{layouts,assets} on top of the
+# name: Doves Press — papery, centred, classic red/black/grey, pilcrows and red initials
+# base site. Build with: hugo --config hugo.toml,variants/1/hugo.toml
+[module]
+  [[module.mounts]]
+    source = "variants/1/layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  # NB: for layouts the FIRST mount wins; for assets the LAST mount wins.
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "variants/1/assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "static"
+    target = "static"

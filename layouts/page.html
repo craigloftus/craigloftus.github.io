@@ -1,15 +1,28 @@
 {{ define "main" }}
-  <article class="card post single">
-    <h1 class="card-title">{{ .Title }}</h1>
-    <div class="card-body content">
+  <article class="single">
+    <header class="page-head">
+      <p class="page-kicker">
+        {{- if eq .Section "blog" -}}
+          <a href="{{ (site.GetPage "/blog").RelPermalink }}">Blog</a> · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+        {{- else if eq .Section "recipes" -}}
+          <a href="{{ (site.GetPage "/recipes").RelPermalink }}">Recipe</a>
+        {{- end -}}
+      </p>
+      <h1>{{ .Title }}</h1>
+    </header>
+    <div class="content">
       {{ .Content }}
     </div>
-    <footer class="card-meta">
-      {{ if eq .Section "blog" }}
-        <p>Posted on <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>{{ with .GetTerms "tags" }} · {{ range $i, $t := . }}{{ if $i }}, {{ end }}{{ $t.LinkTitle }}{{ end }}{{ end }}</p>
-      {{ else }}
-        <p>Last updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format ":date_long" }}</time></p>
-      {{ end }}
+    <footer class="page-foot">
+      {{- if eq .Section "blog" }}
+        {{- with .GetTerms "tags" }}<p class="tags">Filed under {{ range $i, $t := . }}{{ if $i }}, {{ end }}{{ $t.LinkTitle }}{{ end }}.</p>{{ end }}
+        <p class="prev-next">
+          {{- with .NextInSection }}<a rel="prev" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+          {{- with .PrevInSection }}<a rel="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+        </p>
+      {{- else }}
+        <p>Last updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format ":date_long" }}</time>.</p>
+      {{- end }}
     </footer>
   </article>
 {{ end }}

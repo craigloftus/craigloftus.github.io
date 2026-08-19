@@ -1,0 +1,16 @@
+{{- /* One tile in the project grid. */ -}}
+<li class="project-card">
+  <a class="project-link" href="{{ .RelPermalink }}">
+    <figure class="project-cover">
+      {{ partial "cover.html" (dict "page" . "sizes" "(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 100vw") }}
+    </figure>
+    <div class="project-text">
+      <p class="project-meta">
+        <time datetime="{{ .Date.Format "2006" }}">{{ .Date.Format "2006" }}</time>
+        {{- with .Params.link }}<span class="project-ext" aria-label="has an external site">↗</span>{{ end }}
+      </p>
+      <h3 class="project-title">{{ .Title }}</h3>
+      <p class="project-summary">{{ .Params.summary | default .Summary }}</p>
+    </div>
+  </a>
+</li>

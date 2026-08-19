@@ -1,6 +1,6 @@
 baseURL = "https://craigloftus.github.io/"
 locale = "en-GB"
-title = "Craig in feed form"
+title = "Craig Loftus"
 timeZone = "Europe/London"
 
 # lastmod (and "last updated" in the footer) come from git history rather than
@@ -13,9 +13,29 @@ enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
 
 [params]
-  description = "The personal website of Craig Loftus: an occasional blog and a small collection of recipes."
+  description = "The personal website of Craig Loftus: selected projects, an archive of writing going back to 2006, and a few recipes."
   author = "Craig Loftus"
+  # PLACEHOLDER COPY — the one-liner under the name on the home page.
+  strapline = "is a software engineer who likes making things"
+  # PLACEHOLDER COPY — the short intro paragraph on the home page.
+  intro = "I build software for a living and for fun: small tools, data explorations and the occasional side project. This site collects the things I'm happiest with, plus an archive of everything else."
   photosURL = "https://flickr.com/photos/craigloftus/"
+  githubURL = "https://github.com/craigloftus"
+  email = "craig@bigpotato.co.uk"
+
+[menus]
+  [[menus.main]]
+    name = "Archive"
+    pageRef = "/archive"
+    weight = 10
+  [[menus.main]]
+    name = "Recipes"
+    pageRef = "/recipes"
+    weight = 20
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 30
 
 # Preserve the URLs of the old Jekyll site (permalink: /:title) — every
 # post/recipe lives at the site root, keyed on its filename.

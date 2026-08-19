@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <section class="projects">
+    <header class="page-head">
+      <h1>{{ .Title }}</h1>
+      <p class="page-lede">{{ .Description }}</p>
+    </header>
+    <ul class="project-grid">
+      {{- range .Pages.ByDate.Reverse }}
+        {{ partial "project-card.html" . }}
+      {{- end }}
+    </ul>
+  </section>
+{{ end }}

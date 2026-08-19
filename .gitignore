@@ -9,3 +9,6 @@ resources/_gen/
 
 # Local tooling
 .claude/
+
+# Unlicensed webfont copies used only for local design testing
+static/fonts/doves/

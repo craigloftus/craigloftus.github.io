@@ -1,0 +1,20 @@
+{{ define "main" }}
+  {{- $all := where site.RegularPages "Section" "in" (slice "blog" "projects") -}}
+  <article class="archive">
+    <header class="page-head">
+      <h1>{{ .Title }}</h1>
+      <p class="page-lede">{{ len $all }} things since {{ (index (last 1 $all) 0).Date.Format "2006" }} — every project and post, newest first. Recipes live <a href="{{ (site.GetPage "/recipes").RelPermalink }}">on their own page</a>.</p>
+    </header>
+    {{ .Content }}
+    {{- range $all.GroupByDate "2006" }}
+      <section class="archive-year" aria-labelledby="y{{ .Key }}">
+        <h2 class="archive-year-label" id="y{{ .Key }}">{{ .Key }}</h2>
+        <ol class="post-list">
+          {{- range .Pages }}
+            {{ partial "post-row.html" . }}
+          {{- end }}
+        </ol>
+      </section>
+    {{- end }}
+  </article>
+{{ end }}

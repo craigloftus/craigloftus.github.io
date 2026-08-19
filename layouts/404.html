@@ -1,8 +1,8 @@
 {{ define "main" }}
-  <section class="card">
-    <h1 class="card-title">Page not found</h1>
-    <div class="card-body">
-      <p>There's nothing at this address. Try the <a href="{{ site.Home.RelPermalink }}">home page</a>, the <a href="{{ (site.GetPage "/blog").RelPermalink }}">blog</a> or the <a href="{{ (site.GetPage "/recipes").RelPermalink }}">recipes</a>.</p>
-    </div>
+  <section class="not-found">
+    <header class="page-head">
+      <h1>Page not found</h1>
+      <p class="page-lede">There's nothing at this address. Try the <a href="{{ site.Home.RelPermalink }}">home page</a>, the <a href="{{ (site.GetPage "/archive").RelPermalink }}">archive</a> or the <a href="{{ (site.GetPage "/recipes").RelPermalink }}">recipes</a>.</p>
+    </header>
   </section>
 {{ end }}

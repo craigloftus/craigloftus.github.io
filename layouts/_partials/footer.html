@@ -1,0 +1,16 @@
+<footer class="site-footer">
+  <p class="footer-copy">
+    © 2006–{{ site.Lastmod.Year }} {{ site.Params.author }} ·
+    <a rel="license" href="https://creativecommons.org/licenses/by-sa/3.0/deed.en_GB">CC BY-SA 3.0</a>
+  </p>
+  <ul class="footer-links">
+    <li><a href="{{ (site.Home.OutputFormats.Get "rss").RelPermalink }}">RSS</a></li>
+    <li><a href="{{ site.Params.githubURL }}" rel="me">GitHub</a></li>
+    <li><a href="{{ site.Params.photosURL }}" rel="me">Photos</a></li>
+    <li><a href="mailto:{{ site.Params.email }}">Email</a></li>
+  </ul>
+  <p class="footer-meta">
+    Last updated <time datetime="{{ site.Lastmod.Format "2006-01-02" }}">{{ site.Lastmod | time.Format ":date_long" }}</time>
+    · Built with <a href="https://gohugo.io/">Hugo</a>
+  </p>
+</footer>

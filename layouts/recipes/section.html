@@ -1,12 +1,13 @@
 {{ define "main" }}
-  <section class="card">
-    <h2 class="card-title">{{ .Title }}</h2>
-    <div class="card-body">
-      <ul class="columns">
-        {{ range .Pages.ByTitle }}
-          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-        {{ end }}
-      </ul>
-    </div>
+  <section class="recipes">
+    <header class="page-head">
+      <h1>{{ .Title }}</h1>
+      <p class="page-lede">{{ .Description }}</p>
+    </header>
+    <ul class="recipe-list columns">
+      {{- range .Pages.ByTitle }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{- end }}
+    </ul>
   </section>
 {{ end }}

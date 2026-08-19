@@ -1,0 +1,25 @@
+{{ define "main" }}
+  <article class="single project">
+    <header class="page-head">
+      <p class="page-kicker"><a href="{{ (site.GetPage "/projects").RelPermalink }}">Project</a> · <time datetime="{{ .Date.Format "2006-01" }}">{{ .Date.Format "January 2006" }}</time></p>
+      <h1>{{ .Title }}</h1>
+      {{- with .Params.summary }}<p class="page-lede">{{ . }}</p>{{ end }}
+      <dl class="project-facts">
+        {{- with .Params.link }}<dt>Site</dt><dd><a href="{{ . }}" rel="external">{{ . | replaceRE "^https?://" "" | strings.TrimSuffix "/" }} ↗</a></dd>{{ end }}
+        {{- with .GetTerms "tags" }}<dt>Tags</dt><dd>{{ range $i, $t := . }}{{ if $i }}, {{ end }}{{ $t.LinkTitle }}{{ end }}</dd>{{ end }}
+      </dl>
+    </header>
+    <figure class="project-hero">
+      {{ partial "cover.html" (dict "page" . "sizes" "(min-width: 64rem) 60rem, 100vw") }}
+    </figure>
+    <div class="content">
+      {{ .Content }}
+    </div>
+    <footer class="page-foot">
+      <p class="prev-next">
+        {{- with .NextInSection }}<a rel="prev" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+        {{- with .PrevInSection }}<a rel="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+      </p>
+    </footer>
+  </article>
+{{ end }}

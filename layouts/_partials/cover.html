@@ -1,0 +1,21 @@
+{{- /*
+  Renders a project's cover image. Expects a dict:
+    page   — the project page (looks for a page resource named cover.*)
+    sizes  — the <img sizes> attribute (default: full width)
+  SVG covers are used as-is; raster covers are cropped to 4:3 and served
+  in two widths. If there is no cover at all, an empty placeholder is drawn
+  so the grid keeps its rhythm.
+*/ -}}
+{{- $p := .page -}}
+{{- $sizes := .sizes | default "100vw" -}}
+{{- with $p.Resources.GetMatch "cover.*" -}}
+  {{- if eq .MediaType.SubType "svg" -}}
+    <img src="{{ .RelPermalink }}" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  {{- else -}}
+    {{- $s := .Fill "640x480 q85" -}}
+    {{- $l := .Fill "1280x960 q85" -}}
+    <img src="{{ $s.RelPermalink }}" srcset="{{ $s.RelPermalink }} 640w, {{ $l.RelPermalink }} 1280w" sizes="{{ $sizes }}" width="640" height="480" alt="" loading="lazy" decoding="async">
+  {{- end -}}
+{{- else -}}
+  <span class="cover-empty" aria-hidden="true"></span>
+{{- end -}}

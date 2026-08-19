@@ -1,5 +1,18 @@
 {{ define "main" }}
-  {{ range .Pages }}
-    {{ partial "post-card.html" . }}
-  {{ end }}
+  <section class="archive">
+    <header class="page-head">
+      <h1>{{ .Title }}</h1>
+      <p class="page-lede">{{ .Description }} <a href="{{ (.OutputFormats.Get "rss").RelPermalink }}">RSS feed</a>.</p>
+    </header>
+    {{- range .Pages.GroupByDate "2006" }}
+      <section class="archive-year" aria-labelledby="y{{ .Key }}">
+        <h2 class="archive-year-label" id="y{{ .Key }}">{{ .Key }}</h2>
+        <ol class="post-list">
+          {{- range .Pages }}
+            {{ partial "post-row.html" . }}
+          {{- end }}
+        </ol>
+      </section>
+    {{- end }}
+  </section>
 {{ end }}

@@ -1,0 +1,23 @@
+{{ define "main" }}
+  <article class="about">
+    <figure class="portrait">
+      {{- with .Resources.GetMatch "portrait.*" }}
+        {{- if eq .MediaType.SubType "svg" }}
+          <img src="{{ .RelPermalink }}" alt="Portrait of {{ site.Params.author }}" width="864" height="1152">
+        {{- else }}
+          {{- $s := .Resize "480x q85" }}{{ $l := .Resize "960x q85" }}
+          <img src="{{ $s.RelPermalink }}" srcset="{{ $s.RelPermalink }} 480w, {{ $l.RelPermalink }} 960w" sizes="(min-width: 48rem) 20rem, 100vw" width="{{ $s.Width }}" height="{{ $s.Height }}" alt="Portrait of {{ site.Params.author }}">
+        {{- end }}
+      {{- end }}
+    </figure>
+    <div class="about-body">
+      <header class="page-head">
+        <h1>{{ .Title }}</h1>
+        <p class="page-lede">{{ site.Params.author }} {{ site.Params.strapline }}.</p>
+      </header>
+      <div class="content">
+        {{ .Content }}
+      </div>
+    </div>
+  </article>
+{{ end }}
