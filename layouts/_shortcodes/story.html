@@ -1,0 +1,79 @@
+{{- /*
+  Scroll-driven walkthrough of a thing in several states.
+
+  Usage in a project post:   {{< story >}}   or   {{< story src="story.json" >}}
+
+  story.json sits in the page bundle next to the screenshots:
+  {
+    "ratio": "16 / 10",                       optional, aspect of the view (default from the first image)
+    "steps": [
+      { "image": "step-1-list.png",           page resource
+        "alt":   "The list view, empty",      required, read aloud to people who can't see it
+        "tap":   [72, 18],                    optional, x and y as percent of the image: where the click lands
+        "focus": 60,                          optional, x as percent: the part to keep in view when the image
+                                              is cropped on narrow screens (default: the tap's x, else 50)
+        "text":  "Open it and there is…" }    one or two sentences, Markdown allowed
+    ]
+  }
+
+  With JavaScript (assets/js/story.js) the frame pins to the viewport while you
+  scroll: a cursor leaves the top bar, travels to the tap point and clicks,
+  and the view slides sideways to the next screenshot and its caption; after
+  the last step the page scrolls on. Without JavaScript it is a list of captioned figures.
+*/ -}}
+{{- $src := .Get "src" | default "story.json" -}}
+{{- with .Page.Resources.Get $src -}}
+  {{- /* Unmarshal the text, not the resource: Hugo's dev server caches an unmarshalled resource and then serves stale steps after story.json is edited. */ -}}
+  {{- $story := .Content | transform.Unmarshal -}}
+  {{- $page := $.Page -}}
+  {{- $page.Store.Set "hasStory" true -}}
+  {{- $n := len $story.steps -}}
+  {{- /* The frame's address pill: the project's own host, or failing that its name. */ -}}
+  {{- $host := lower $page.Title -}}
+  {{- with $page.Params.link }}{{ $host = . | replaceRE "^https?://" "" | replaceRE "/.*$" "" }}{{ end -}}
+  {{- $ratio := $story.ratio -}}
+  {{- if not $ratio -}}
+    {{- with index $story.steps 0 -}}{{- with $page.Resources.Get .image -}}{{- $ratio = printf "%d / %d" .Width .Height -}}{{- end -}}{{- end -}}
+  {{- end -}}
+  <div class="story" data-story style="{{ printf "--story-ratio: %s; --story-steps: %d" ($ratio | default "16 / 10") $n | safeCSS }}">
+    {{- /* Deep-link anchors, one per step, spaced down the scroll track when enhanced. */}}
+    {{- range $i, $st := $story.steps }}
+    <span class="story-anchor" id="story-step-{{ add $i 1 }}" style="--i: {{ $i }}"></span>
+    {{- end }}
+    <div class="story-stage">
+      <div class="story-browser">
+        <div class="story-bar" aria-hidden="true"><span class="story-address">{{ $host }}</span><span class="story-hint">Scroll to step through</span></div>
+        <div class="story-view">
+          <div class="story-track">
+            {{- range $i, $st := $story.steps }}
+            {{- $img := $page.Resources.Get $st.image }}
+            {{- $fx := 50.0 }}{{ with $st.tap }}{{ $fx = index . 0 }}{{ end }}{{ with $st.focus }}{{ $fx = . }}{{ end }}
+            <figure class="story-frame" data-step="{{ $i }}"{{ with $st.tap }} data-tap="{{ index . 0 }},{{ index . 1 }}"{{ end }} data-focus="{{ $fx }}" style="{{ printf "--fx: %v%%" $fx | safeCSS }}">
+              {{- with $img }}
+              {{- /* A sharper file beside it, named step-x@2x.jpg, is offered for wide and 2x screens.
+                     On narrow screens the image is cropped to half its width, so it is drawn about twice as wide as the window. */}}
+              {{- $ext := path.Ext $st.image }}
+              {{- $hi := $page.Resources.Get (printf "%s@2x%s" (strings.TrimSuffix $ext $st.image) $ext) }}
+              <img src="{{ .RelPermalink }}"{{ with $hi }} srcset="{{ $img.RelPermalink }} {{ $img.Width }}w, {{ .RelPermalink }} {{ .Width }}w" sizes="(max-width: 40rem) 200vw, 92vw"{{ end }} alt="{{ $st.alt }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" decoding="async">
+              {{- else }}
+              {{- errorf "story.json in %s: image %q not found" $page.File.Path $st.image }}
+              {{- end }}
+              <figcaption class="story-pill">
+                <span class="story-n">Step {{ add $i 1 }} of {{ $n }}</span>
+                <span class="story-copy">{{ $st.text | markdownify }}</span>
+              </figcaption>
+            </figure>
+            {{- end }}
+          </div>
+        </div>
+        {{- /* A dart; its tip is the hotspot at (1,1). story.js translates the svg to the point and rotates the <g> to face the direction of travel. */}}
+        <svg class="story-cursor" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+          <g class="story-cursor-rot"><path d="M1 1 L14.1 7.1 L8.8 8.8 L7.1 14.1 Z"/></g>
+        </svg>
+        <span class="story-click" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+{{- else -}}
+  {{- errorf "story shortcode in %s: no page resource %q" .Page.File.Path $src -}}
+{{- end -}}

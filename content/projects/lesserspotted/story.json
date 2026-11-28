@@ -1,0 +1,20 @@
+{
+  "ratio": "16 / 10",
+  "steps": [
+    { "image": "step-1-layers.jpg", "focus": 0,
+      "alt": "The Lesser Spotted preview on first load: a dark map with a list of public imagery layers down the left",
+      "tap": [15.3, 31.1],
+      "text": "The public preview, no sign-in. The left panel lists demo layers of drone and satellite imagery." },
+    { "image": "step-2-layer-open.jpg", "focus": 0,
+      "alt": "A drone orthomosaic of rough grassland with a pale strip of bare ground down its left edge, and a Search button bottom left",
+      "tap": [16.3, 93.2],
+      "text": "One layer open: 8,674 m² of rough ground at 0.9 cm per pixel. **Search** is the only button." },
+    { "image": "step-3-examples.jpg", "focus": 0,
+      "alt": "The search panel with two thumbnail tiles of pale ground under Class 1 and one tile of green vegetation under Negative, each marked on the map",
+      "tap": [12.8, 93.7],
+      "text": "I clicked two tiles of the pale ground as examples, and one of green vegetation as a negative. That is all the training there is." },
+    { "image": "step-4-results.jpg", "focus": 100,
+      "alt": "The same map with hundreds of small green squares covering the pale strip and a counter reading 290 tiles, 1,375 square metres, 16 percent",
+      "text": "Run it: 290 matching tiles, 1,375 m², 16% of the layer. Most sit on the pale strip, with strays along the right edge to correct with more examples." }
+  ]
+}

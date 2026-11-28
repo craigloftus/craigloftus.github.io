@@ -1,6 +1,6 @@
 # craigloftus.github.io
 
-Source for <https://craigloftus.github.io/>, built with [Hugo](https://gohugo.io/).
+Source for <https://craigloftus.net/>, built with [Hugo](https://gohugo.io/).
 
 ## Layout
 
@@ -12,16 +12,16 @@ Source for <https://craigloftus.github.io/>, built with [Hugo](https://gohugo.io
 - `content/recipes/` — recipes (undated, listed alphabetically)
 - `content/about/index.md` — the about page (bundle; drop `portrait.jpg` next to it)
 - `content/archive.md` — the everything-by-year archive (no content needed)
-- `layouts/` — templates; `assets/css/main.css` — the single stylesheet,
-  processed by Hugo Pipes
+- `layouts/` — templates; `assets/css/main.css` — the stylesheet (plain CSS,
+  set in self-hosted Doves Type from `static/fonts/doves/`), bundled with
+  `assets/css/story.css` by Hugo Pipes
+- `assets/js/terrain3d.js`, `assets/js/hero.js` — the ridgeline drawing on the
+  home and about pages: a small WebGL2 renderer over a LIDAR heightmap of
+  Faceby in `static/terrain/`, cut by `scripts/terrain/terrain.py`
 - `hugo.toml` — site config (nav lives in `[menus.main]`, home-page copy in `[params]`)
 
 Blog posts and recipes publish at the site root (`/<filename>/`) to keep the
 URLs of the old Jekyll site.
-
-> **Placeholders.** The projects, the about copy, the portrait and the
-> `strapline`/`intro` params are placeholder content from the redesign
-> (`placeholder: true` in front matter). Replace before shipping.
 
 ## Working locally
 
@@ -31,19 +31,31 @@ hugo server            # live-reloading dev server on http://localhost:1313/
 hugo --gc --minify     # production build into ./public
 ```
 
-### Design variants
+## Writing a project post from another repo
 
-`variants/N/` holds alternative designs as overlays (their `assets/` and
-`layouts/` win over the base ones). Build them all side by side:
+`skills/project-post/` is a Claude Code skill that writes a short, visual
+project post about whichever repo you run it in and opens a PR here adding
+`content/projects/<slug>/`. Install it once by symlinking it into your user
+skills, then run `/project-post <brief>` from the project's repo:
 
 ```bash
-sh scripts/serve-variants.sh   # builds ./public, ./public/1 … ./public/5 and serves on :1314
+ln -s "$PWD/skills/project-post" ~/.claude/skills/project-post
 ```
 
-then open <http://localhost:1314/variants.html>. A single variant can be
-previewed live with `hugo server --config hugo.toml,variants/3/hugo.toml`.
-Variants 1 and 2 expect the Doves Type webfonts in `static/fonts/doves/`
-(gitignored — unlicensed test copies; buy the licence before shipping).
+It works in a throwaway `git worktree` of this checkout (`~/dev/craigloftus.github.io`
+by default; set `SITE_REPO_DIR` to override, or it clones if missing), so your
+working tree here is left alone. PRs target `master`. The voice it writes in is spelled out in
+`skills/project-post/references/voice.md`.
+
+Posts can include a scroll-driven walkthrough: drop `story.json` (steps of
+`image`, `alt`, `text`, optional `tap: [x%, y%]`) next to the screenshots and
+put `{{< story >}}` in the body. `layouts/_shortcodes/story.html` renders it
+as a pared-back browser frame; `assets/js/story.js` (loaded only on pages that
+use it) pins the frame to the viewport and maps scroll progress to steps: a
+cursor leaves the top bar, travels to the tap point and clicks, and the view
+slides sideways to the next screenshot, then the page scrolls on;
+`assets/css/story.css` does the look. Without JavaScript it is a plain list of
+captioned figures. `#story-step-N` deep-links to a step.
 
 ## Deploying
 

@@ -1,13 +1,16 @@
 {{ define "main" }}
   <article class="single project">
     <header class="page-head">
-      <p class="page-kicker"><a href="{{ (site.GetPage "/projects").RelPermalink }}">Project</a> · <time datetime="{{ .Date.Format "2006-01" }}">{{ .Date.Format "January 2006" }}</time></p>
+      <p class="page-kicker"><a href="{{ (site.GetPage "/archive").RelPermalink }}#y{{ .Date.Format "2006" }}">Project</a> <time datetime="{{ .Date.Format "2006-01" }}">{{ .Date.Format "January 2006" }}</time></p>
       <h1>{{ .Title }}</h1>
       {{- with .Params.summary }}<p class="page-lede">{{ . }}</p>{{ end }}
-      <dl class="project-facts">
-        {{- with .Params.link }}<dt>Site</dt><dd><a href="{{ . }}" rel="external">{{ . | replaceRE "^https?://" "" | strings.TrimSuffix "/" }} ↗</a></dd>{{ end }}
-        {{- with .GetTerms "tags" }}<dt>Tags</dt><dd>{{ range $i, $t := . }}{{ if $i }}, {{ end }}{{ $t.LinkTitle }}{{ end }}</dd>{{ end }}
-      </dl>
+      {{- if or .Params.link .Params.repo (.GetTerms "tags") }}
+      <p class="project-facts">
+        {{- with .Params.link }}Live at <a href="{{ . }}" rel="external">{{ . | replaceRE "^https?://" "" | strings.TrimSuffix "/" }}</a>. {{ end }}
+        {{- with .Params.repo }}Source on <a href="{{ . }}" rel="external">{{ . | replaceRE "^https?://" "" | strings.TrimSuffix "/" }}</a>. {{ end }}
+        {{- with .GetTerms "tags" }}Tagged {{ range $i, $t := . }}{{ if $i }}, {{ end }}{{ $t.LinkTitle }}{{ end }}.{{ end }}
+      </p>
+      {{- end }}
     </header>
     <figure class="project-hero">
       {{ partial "cover.html" (dict "page" . "sizes" "(min-width: 64rem) 60rem, 100vw") }}
@@ -17,8 +20,10 @@
     </div>
     <footer class="page-foot">
       <p class="prev-next">
-        {{- with .NextInSection }}<a rel="prev" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
-        {{- with .PrevInSection }}<a rel="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+        {{- /* Projects are ordered by weight on the home page; here they step by date. Older on the left, newer on the right. */}}
+        {{- $byDate := (where site.RegularPages "Section" "projects").ByDate.Reverse }}
+        {{- with $byDate.Prev . }}<span class="older">Older: <a rel="prev" href="{{ .RelPermalink }}">{{ .Title }}</a></span>{{ end }}
+        {{- with $byDate.Next . }}<span class="newer">Newer: <a rel="next" href="{{ .RelPermalink }}">{{ .Title }}</a></span>{{ end }}
       </p>
     </footer>
   </article>

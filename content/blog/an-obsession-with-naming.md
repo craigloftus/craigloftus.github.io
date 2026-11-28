@@ -19,7 +19,7 @@ made to my university's central address book. The maintainer seemed quite
 confused by my referring to it as "the university address book"… apparently I
 should have known to call it Person Finder. Silly me! One email simply reads:
 
-    It's called Person Finder.
+> It's called Person Finder.
 
 What is wrong with "Address book", that is surely what it *is* to most people?
 Perhaps I am different, do most people think in terms of names or what

@@ -4,7 +4,8 @@
       <h1>{{ .Title }}</h1>
       <p class="page-lede">{{ .Description }}</p>
     </header>
-    <ul class="recipe-list columns">
+    {{- $rows := math.Ceil (div (len .Pages) 3.0) }}
+    <ul class="recipe-list columns" style="--rows: {{ $rows }}">
       {{- range .Pages.ByTitle }}
         <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
       {{- end }}

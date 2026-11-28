@@ -1,23 +1,42 @@
+{{ define "head" }}
+  <link rel="preload" as="image" href="{{ "terrain/ridgelines-about.webp" | relURL }}" type="image/webp" media="(min-aspect-ratio: 1/1)">
+{{ end }}
+
+{{ define "drawing" }}
+  {{ partial "drawing.html" (dict "scene" "about" "alt" "A drawing in pale lines of Faceby, seen from close by across the fields, with the scarp of the Cleveland Hills rising behind it.") }}
+{{ end }}
+
 {{ define "main" }}
+  {{- /* The page's own text up to the first h2 goes in the main card with the
+         portrait; each h2 section after that gets a smaller card of its own. */}}
+  {{- $parts := split .Content "<h2" }}
   <article class="about">
-    <figure class="portrait">
+    <div class="card about-main">
       {{- with .Resources.GetMatch "portrait.*" }}
+      <figure class="portrait">
         {{- if eq .MediaType.SubType "svg" }}
           <img src="{{ .RelPermalink }}" alt="Portrait of {{ site.Params.author }}" width="864" height="1152">
         {{- else }}
           {{- $s := .Resize "480x q85" }}{{ $l := .Resize "960x q85" }}
-          <img src="{{ $s.RelPermalink }}" srcset="{{ $s.RelPermalink }} 480w, {{ $l.RelPermalink }} 960w" sizes="(min-width: 48rem) 20rem, 100vw" width="{{ $s.Width }}" height="{{ $s.Height }}" alt="Portrait of {{ site.Params.author }}">
+          <img src="{{ $s.RelPermalink }}" srcset="{{ $s.RelPermalink }} 480w, {{ $l.RelPermalink }} 960w" sizes="12rem" width="{{ $s.Width }}" height="{{ $s.Height }}" alt="Portrait of {{ site.Params.author }}">
         {{- end }}
+      </figure>
       {{- end }}
-    </figure>
-    <div class="about-body">
-      <header class="page-head">
+      <div class="about-body">
         <h1>{{ .Title }}</h1>
-        <p class="page-lede">{{ site.Params.author }} {{ site.Params.strapline }}.</p>
-      </header>
-      <div class="content">
-        {{ .Content }}
+        <div class="content">
+          {{ index $parts 0 | safeHTML }}
+        </div>
       </div>
     </div>
+    {{- with after 1 $parts }}
+    <div class="about-more">
+      {{- range . }}
+      <section class="card content">
+        {{ printf "<h2%s" . | safeHTML }}
+      </section>
+      {{- end }}
+    </div>
+    {{- end }}
   </article>
 {{ end }}

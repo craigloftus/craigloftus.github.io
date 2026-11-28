@@ -20,8 +20,10 @@
 {{ hugo.Generator }}
 {{ partial "fonts.html" . }}
 
-{{/* CSS via Hugo Pipes: unminified in dev, minified + fingerprinted in production. */}}
-{{- with resources.Get "css/main.css" }}
+{{/* CSS via Hugo Pipes: unminified in dev, minified + fingerprinted in production.
+     main.css is the design; story.css is the scroll walkthrough component used by
+     project posts (layouts/_shortcodes/story.html). */}}
+{{- with slice (resources.Get "css/main.css") (resources.Get "css/story.css") | resources.Concat "css/site.css" }}
   {{- if hugo.IsDevelopment }}
     <link rel="stylesheet" href="{{ .RelPermalink }}">
   {{- else }}

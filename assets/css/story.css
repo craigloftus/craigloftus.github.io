@@ -1,0 +1,147 @@
+/* ---------- Story: scroll-driven walkthrough (layouts/_shortcodes/story.html) ----------
+   A pared-back browser frame: tile-coloured top bar with an empty address
+   pill, the screenshot, and under it, inside the frame, the caption for the
+   step, like a figure caption. A cursor idles in the bar; when the story
+   starts it travels to the tap point, clicks, and the view slides sideways to
+   the next screenshot and its caption. assets/js/story.js sets
+   [data-enhanced], --story-x (slide, in percent), --cx/--cy (cursor, in px),
+   and the .is-started / .is-pressed classes. Without JS: a list of captioned
+   figures. */
+
+.story { position: relative; margin: 2.5rem 0; width: calc(100vw - 2 * var(--gutter)); max-width: var(--wide); }
+.story-anchor { position: absolute; left: 0; top: calc(var(--i) * var(--story-seg, 0px)); width: 0; height: 0; }
+
+/* ---- The frame ---- */
+.story-browser {
+  --story-bar: 2.1rem;
+  position: relative; width: 100%; margin: 0 auto;
+  background: #fff; border-radius: var(--radius, 5px);
+  box-shadow: var(--shadow, 0 10px 30px rgb(0 0 0 / 0.08)), 0 0 0 1px var(--rule);
+  overflow: hidden;
+}
+.story-bar { position: relative; height: var(--story-bar); background: var(--tile, #f1ede6); border-bottom: 1px solid var(--rule); display: flex; align-items: center; justify-content: center; }
+.story-address { display: flex; align-items: center; justify-content: center; width: 38%; height: 1.15rem; border-radius: 999px; background: #fff; color: var(--ink-3); font-size: 0.66rem; line-height: 1; white-space: nowrap; overflow: hidden; transition: margin 0.4s; }
+.story-view { position: relative; overflow: hidden; background: #fff; }
+.story-track { display: flex; width: 100%; transform: translateX(calc(var(--story-x, 0) * 1%)); transition: transform 0.3s ease-out; will-change: transform; }
+.story .story-frame { position: relative; flex: 0 0 100%; margin: 0; display: flex; flex-direction: column; }
+.story .story-frame img { display: block; width: 100%; height: auto; aspect-ratio: var(--story-ratio); object-fit: cover; object-position: var(--fx, 50%) 50%; border-radius: 0; background: var(--tile, #f1ede6); }
+
+/* ---- Caption: a strip under the screenshot, inside the frame ---- */
+.story .story-pill {
+  margin: 0; flex: 1; padding: 0.7rem 1.1rem 0.85rem; border-top: 1px solid var(--rule);
+  display: block; max-width: none;
+  background: #fff; color: var(--ink); font-size: 0.9rem; line-height: 1.45; text-align: left; text-wrap: pretty;
+}
+.story[data-enhanced] .story-pill { transition: opacity 0.25s ease; }
+.story[data-enhanced] .story-frame:not(.is-on):not(.is-next) .story-pill { opacity: 0; }   /* each caption travels with its own picture */
+.story[data-enhanced].is-sliding .story-cursor { opacity: 0; transition: opacity 0.15s; }   /* off the old target while the view changes */
+/* "Step 2 of 4" runs in before the text, quieter; the line is kept to a readable length. */
+.story .story-n { color: var(--ink-3); margin-inline-end: 0.5em; }
+.story .story-copy, .story .story-copy p { display: inline; margin: 0; }
+.story .story-pill > * { max-width: none; }
+.story .story-pill { padding-inline-end: max(1.1rem, calc(100% - 35rem)); }
+
+/* ---- Cursor and click ---- */
+/* The dart's tip is at (1,1) of its 16x16 box. story.js translates the svg so
+   the tip sits on the point (one long eased move) and leans the inner <g> a
+   little towards the way it is going, settling back upright on arrival. The
+   white edge and the shadow keep it readable on dark screenshots. */
+.story-cursor {
+  width: clamp(18px, 1.1vw, 26px); height: clamp(18px, 1.1vw, 26px);
+  position: absolute; left: -1px; top: -1px; z-index: 3; pointer-events: none;
+  overflow: visible; /* the dart swings outside its box when turned; SVG clips by default */
+  transform: translate(11px, 10px);
+  transition: transform 0.9s cubic-bezier(0.5, 0.05, 0.25, 1);
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.5));
+}
+.story-cursor.is-instant { transition: none; }
+.story.is-last .story-cursor { opacity: 0; transition: transform 0.9s cubic-bezier(0.5, 0.05, 0.25, 1), opacity 0.3s; }   /* nothing left to click */
+.story-cursor-rot { transform-origin: 1px 1px; transition: transform 0.4s ease; }
+.story-cursor path { fill: var(--ink); stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; paint-order: stroke; transform-origin: 1px 1px; }
+.story-click {
+  position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none;
+  width: 3rem; height: 3rem; margin: -1.5rem 0 0 -1.5rem; border-radius: 50%;
+  border: 0.16rem solid #fff; box-shadow: 0 0 0 0.09rem var(--accent), inset 0 0 0 0.09rem var(--accent); opacity: 0;
+  transform: translate(var(--cx, 0px), var(--cy, 0px)) scale(0.2);
+}
+@keyframes story-press { 0% { transform: scale(1); } 35% { transform: scale(0.78); } 100% { transform: scale(1); } }
+@keyframes story-ripple { 0% { opacity: 1; transform: translate(var(--cx), var(--cy)) scale(0.2); } 55% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--cx), var(--cy)) scale(1.4); } }
+.story.is-pressed .story-cursor path { animation: story-press 0.38s ease-out; }
+.story.is-pressed .story-click { animation: story-ripple 0.8s ease-out 0.08s forwards; }
+
+/* ---- Not enhanced (no JS): a plain list of captioned figures ---- */
+.story:not([data-enhanced]) .story-bar, .story:not([data-enhanced]) .story-cursor, .story:not([data-enhanced]) .story-click { display: none; }
+.story:not([data-enhanced]) .story-browser { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+.story:not([data-enhanced]) .story-view { overflow: visible; background: none; }
+.story:not([data-enhanced]) .story-track { display: block; transform: none; }
+.story:not([data-enhanced]) .story-frame { margin: 0 0 2rem; }
+.story:not([data-enhanced]) .story-frame img { border-radius: var(--radius-sm, 3px); box-shadow: var(--shadow, 0 10px 30px rgb(0 0 0 / 0.08)); }
+.story:not([data-enhanced]) .story-pill { max-width: var(--measure); margin-top: 0.6rem; background: none; color: var(--ink-2); padding: 0; border: 0; }
+
+/* ---- Enhanced: pinned stage ----
+   The stage is exactly the frame. It pins under the site's bar with the same
+   space above as below (1.5rem at least, more when the window is taller than
+   the frame needs). One --story-seg of scroll per step, except the last,
+   which has nothing to click and gets a short one (--story-last of a segment;
+   story.js uses the same figure). story.js measures the stage
+   (--story-stage), so the page moves on as soon as the last step is done. */
+.story[data-enhanced] { --story-seg: 80vh; --story-last: 0.35; height: calc((var(--story-steps) - 1 + var(--story-last)) * var(--story-seg) + var(--story-stage, 100vh)); }
+.story[data-enhanced] .story-stage {
+  position: sticky; top: calc(var(--bar-h, 0px) + max(1.5rem, (100svh - var(--bar-h, 0px) - var(--story-stage, 100svh)) / 2));
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+/* The frame is as large as the height under the bar allows (keeping the
+   screenshot's aspect ratio, with room for the caption strip), on the
+   frame's left edge. Captions in a row of frames
+   are all as tall as the longest, so the strip never jumps. */
+.story[data-enhanced] .story-browser {
+  --story-cap: 5rem;   /* a first guess; story.js measures the real strip and sets this in px */
+  --story-fit: calc((100svh - var(--bar-h, 0px) - 3rem - var(--story-bar) - var(--story-cap)) * var(--story-ratio));
+  width: min(100%, var(--story-fit)); flex: none; margin: 0;
+}
+/* On a wide screen the frame becomes a stage, centred on the page: as large as
+   the height allows, up to the window less its gutters and 76rem. But only
+   when that is at least 8rem wider than the page's frame; otherwise it takes
+   exactly the frame's width. Never a near-miss. */
+@media (min-width: 64rem) {
+  .story[data-enhanced] .story-browser {
+    --story-big: min(var(--story-fit), calc(100vw - 2 * var(--gutter)), 76rem);
+    --story-out: clamp(0px, calc((var(--story-big) - 100% - 8rem) * 9999), calc(var(--story-big) - 100%));
+    width: calc(min(100%, var(--story-fit)) + var(--story-out)); margin-inline-start: calc(var(--story-out) / -2);
+  }
+  /* When the stage breaks out, the caption still starts on the article's left
+     edge, so it reads as the prose continuing under the picture. */
+  .story[data-enhanced] .story-pill {
+    /* 100% here is the stage's width; the article frame is --wide (or the window less
+       its gutters), so half the difference is how far the stage reaches past it. */
+    --cap-in: max(0px, calc((100% - min(var(--wide), 100vw - 2 * var(--gutter))) / 2));
+    padding-inline-start: max(1.1rem, var(--cap-in));
+    padding-inline-end: max(1.1rem, calc(100% - var(--cap-in) - 35rem));
+  }
+}
+/* The one instruction sits in the frame's own bar, at its right end, until the story starts. */
+.story-hint { display: none; }
+.story[data-enhanced] .story-hint { display: block; position: absolute; inset-inline-end: 0.8rem; top: 50%; transform: translateY(-50%); margin: 0; font-size: 0.72rem; line-height: 1; color: var(--ink-2); white-space: nowrap; transition: opacity 0.4s; }
+.story[data-enhanced].is-started .story-hint { opacity: 0; }
+
+/* ---- Narrow screens ----
+   A whole 16:10 screenshot is illegible at phone width, so each step shows a
+   4:5 crop of it at a larger scale: half the screenshot's width, placed by
+   --fx (the step's `focus` in story.json, else where its tap lands, else the
+   middle). The caption sits below the picture, the step above its text. */
+@media (max-width: 40rem) {
+  .story .story-frame img { aspect-ratio: 4 / 5; }
+  .story[data-enhanced] .story-browser { --story-bar: 1.6rem; --story-cap: 7.5rem; width: min(100%, calc((100svh - var(--bar-h, 0px) - 3rem - var(--story-bar) - var(--story-cap)) * 0.8)); margin-inline: auto; }
+  .story[data-enhanced] .story-stage { align-items: stretch; }
+  .story .story-pill { font-size: 0.86rem; padding: 0.55rem 0.8rem 0.7rem; display: grid; align-content: start; }   /* top-aligned, so 'Step n of 4' never moves between steps */
+  .story-address { width: 34%; font-size: 0.6rem; }
+  .story[data-enhanced] .story-hint { display: none; }   /* no room beside the pill at phone width */
+  .story.is-started .story-address { margin-inline-end: 0; }
+  .story[data-enhanced] .story-hint { font-size: 0.66rem; inset-inline-end: 0.6rem; }
+  .story-cursor { width: 15px; height: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-cursor, .story-track { transition: none; }
+  .story.is-pressed .story-cursor path, .story.is-pressed .story-click { animation: none; }
+}

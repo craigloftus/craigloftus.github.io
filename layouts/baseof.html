@@ -2,25 +2,45 @@
 <html lang="{{ site.Language.Locale }}">
 <head>
   {{ partial "head.html" . }}
+  {{ block "head" . }}{{ end }}
 </head>
-<body class="kind-{{ .Kind }}{{ with .Section }} section-{{ . }}{{ end }}{{ if .IsHome }} home{{ end }}">
+{{- $drawing := or .IsHome (eq .Layout "about") }}
+<body class="kind-{{ .Kind }}{{ with .Section }} section-{{ . }}{{ end }}{{ if .IsHome }} home{{ end }}{{ if $drawing }} has-drawing{{ end }}">
   <a class="skip-link" href="#content">Skip to content</a>
-
-  <header class="site-header">
-    <a class="site-name" href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ site.Title }}</a>
-    <nav class="site-nav" aria-label="Main">
-      <ul>
-        {{- range site.Menus.main }}
-        <li><a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
-        {{- end }}
-      </ul>
-    </nav>
+  {{- /* One top bar, fixed, the same on every page: the name and the nav on
+         heather. On the home page the name starts as the large heading
+         "Craig Loftus, crafting under the Cleveland Hills" and settles into
+         the bar as you scroll (.title-rest, driven by hero.js and --t). */}}
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="site-title">
+        <a class="site-name" href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ site.Params.author }}</a>
+        {{- if .IsHome }}<span class="title-rest" aria-hidden="true"><span class="title-ghost">{{ site.Params.author }}</span>, {{ site.Params.tagline }}</span>{{ end }}
+      </div>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          {{- range site.Menus.main }}
+          {{- /* The archive is the index of posts and projects, so it is current on those too. */}}
+          {{- $here := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) (and (eq .Identifier "archive") (in (slice "blog" "projects") $.Section)) }}
+          <li><a href="{{ .URL }}"{{ if $here }} aria-current="{{ if $.IsMenuCurrent "main" . }}page{{ else }}true{{ end }}"{{ end }}>{{ .Name }}</a></li>
+          {{- end }}
+        </ul>
+      </nav>
+    </div>
   </header>
+  {{ block "drawing" . }}{{ end }}
 
   <main id="content" class="site-main">
     {{ block "main" . }}{{ end }}
   </main>
 
   {{ partial "footer.html" . }}
+  {{- /* .Store is set by the story shortcode while rendering .Content above. */}}
+  {{- if .Store.Get "hasStory" }}{{ with resources.Get "js/story.js" | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+  {{- end }}{{ end }}
+  {{- if $drawing }}
+  {{ with resources.Get "js/hero.js" | js.Build (dict "minify" true "format" "esm") | fingerprint }}<script type="module" src="{{ .RelPermalink }}"></script>{{ end }}
+  {{- end }}
 </body>
 </html>

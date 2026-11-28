@@ -4,7 +4,7 @@
       <h1>{{ .Title }}</h1>
       <p class="page-lede">{{ .Description }}</p>
     </header>
-    <ul class="project-grid">
+    <ul class="cards">
       {{- range .Pages.ByDate.Reverse }}
         {{ partial "project-card.html" . }}
       {{- end }}

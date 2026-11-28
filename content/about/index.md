@@ -1,30 +1,28 @@
 ---
 title: About
-description: Who Craig Loftus is, what he does and how to get in touch.
+description: Who Craig Loftus is and what he does.
 layout: about
 ---
 
-<!-- PLACEHOLDER CONTENT — replace with real bio. -->
+<!-- DRAFT COPY — Craig to polish. -->
 
-Hello. I'm Craig, a software engineer based in the UK. I've spent most of my career building
-things for the web: data-heavy tools, the plumbing behind them, and occasionally the
-bits people actually see.
+Hello. I'm Craig, a product engineer based in the UK. I'd have said full stack engineer
+a few years ago, but these days as much of the job is working out what to build as
+building it. Most of my career has been spent on things for the web: data-heavy tools,
+the plumbing behind them, and the bits people actually see.
 
-This site has existed in one form or another since 2006. The [archive]({{< relref "/archive" >}}) holds
-everything I've published here — including some opinions from my early twenties that I've
-left up on the grounds that deleting them would be cheating. The [recipes]({{< relref "/recipes" >}}) are
-the most useful part.
+This site has existed in one form or another since 2006. The
+[recipes]({{< relref "/recipes" >}}) are the most useful part.
 
 Outside work I take [photographs](https://flickr.com/photos/craigloftus/), cook, and
-start more projects than I finish.
+start more projects than I finish.
 
 ## Elsewhere
 
 - [GitHub](https://github.com/craigloftus)
 - [Flickr](https://flickr.com/photos/craigloftus/)
-- [Email](mailto:craig@bigpotato.co.uk)
 
 ## Colophon
 
 Built with [Hugo](https://gohugo.io/) and plain CSS, deployed from GitHub Actions to
-GitHub Pages. Text is licensed [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.en_GB).
+GitHub Pages. Text is licensed [CC&nbsp;BY-SA&nbsp;3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.en_GB).

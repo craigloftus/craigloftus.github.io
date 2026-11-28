@@ -1,16 +1,11 @@
-{{- /* One tile in the project grid. */ -}}
-<li class="project-card">
-  <a class="project-link" href="{{ .RelPermalink }}">
-    <figure class="project-cover">
-      {{ partial "cover.html" (dict "page" . "sizes" "(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 100vw") }}
-    </figure>
-    <div class="project-text">
-      <p class="project-meta">
-        <time datetime="{{ .Date.Format "2006" }}">{{ .Date.Format "2006" }}</time>
-        {{- with .Params.link }}<span class="project-ext" aria-label="has an external site">↗</span>{{ end }}
-      </p>
-      <h3 class="project-title">{{ .Title }}</h3>
-      <p class="project-summary">{{ .Params.summary | default .Summary }}</p>
-    </div>
-  </a>
+{{- /* One project as a card: cover, title, summary, then the year and, where it has one, the bare domain of its site. The title's link covers the whole card. */ -}}
+<li class="card project-card">
+  <figure class="card-cover">
+    {{ partial "cover.html" (dict "page" . "sizes" "(min-width: 60rem) 18rem, (min-width: 36rem) 45vw, 92vw") }}
+  </figure>
+  <div class="card-text">
+    <h3 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p class="card-summary">{{ .Params.summary | default .Summary }}</p>
+    <p class="card-meta"><time datetime="{{ .Date.Format "2006" }}">{{ .Date.Format "2006" }}</time>{{ with or .Params.link .Params.repo }}, {{ . | replaceRE "^https?://" "" | replaceRE "/.*$" "" }}{{ end }}</p>
+  </div>
 </li>

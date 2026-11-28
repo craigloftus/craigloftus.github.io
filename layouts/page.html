@@ -3,7 +3,7 @@
     <header class="page-head">
       <p class="page-kicker">
         {{- if eq .Section "blog" -}}
-          <a href="{{ (site.GetPage "/blog").RelPermalink }}">Blog</a> · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+          <a href="{{ (site.GetPage "/archive").RelPermalink }}#y{{ .Date.Format "2006" }}">Blog</a> <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
         {{- else if eq .Section "recipes" -}}
           <a href="{{ (site.GetPage "/recipes").RelPermalink }}">Recipe</a>
         {{- end -}}
@@ -17,11 +17,16 @@
       {{- if eq .Section "blog" }}
         {{- with .GetTerms "tags" }}<p class="tags">Filed under {{ range $i, $t := . }}{{ if $i }}, {{ end }}{{ $t.LinkTitle }}{{ end }}.</p>{{ end }}
         <p class="prev-next">
-          {{- with .NextInSection }}<a rel="prev" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
-          {{- with .PrevInSection }}<a rel="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+        {{- /* Hugo's "next" in a section is the newer page. Older on the left, newer on the right. */}}
+        {{- with .PrevInSection }}<span class="older">Older: <a rel="prev" href="{{ .RelPermalink }}">{{ .Title }}</a></span>{{ end }}
+        {{- with .NextInSection }}<span class="newer">Newer: <a rel="next" href="{{ .RelPermalink }}">{{ .Title }}</a></span>{{ end }}
         </p>
       {{- else }}
-        <p>Last updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format ":date_long" }}</time>.</p>
+        {{- /* Only when the page sets `updated` in its front matter. Not lastmod: with
+               enableGitInfo, Hugo fills .Params.lastmod from git, which is just the
+               migration date for every recipe. */}}
+        {{- if eq .Section "recipes" }}<p class="prev-next"><a href="{{ (site.GetPage "/recipes").RelPermalink }}">All recipes</a></p>{{ end }}
+        {{- with .Params.updated }}<p>Last updated <time datetime="{{ time.Format "2006-01-02" . }}">{{ . | time.Format ":date_long" }}</time>.</p>{{ end }}
       {{- end }}
     </footer>
   </article>

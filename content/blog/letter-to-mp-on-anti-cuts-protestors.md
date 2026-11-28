@@ -1,5 +1,5 @@
 ---
-title: "Letter to Nicola Blackwood MP on Theresa May’s comments about Anti-Cuts protestors"
+title: "Letter to Nicola Blackwood MP on Theresa May’s comments about Anti‑Cuts protestors"
 date: 2011-04-01T14:39:00Z
 tags:
   - letters

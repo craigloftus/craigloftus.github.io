@@ -1,4 +1,4 @@
-baseURL = "https://craigloftus.github.io/"
+baseURL = "https://craigloftus.net/"
 locale = "en-GB"
 title = "Craig Loftus"
 timeZone = "Europe/London"
@@ -13,12 +13,10 @@ enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
 
 [params]
-  description = "The personal website of Craig Loftus: selected projects, an archive of writing going back to 2006, and a few recipes."
+  description = "The personal website of Craig Loftus: selected projects, a few recipes, and an archive going back to 2006."
   author = "Craig Loftus"
-  # PLACEHOLDER COPY — the one-liner under the name on the home page.
-  strapline = "is a software engineer who likes making things"
-  # PLACEHOLDER COPY — the short intro paragraph on the home page.
-  intro = "I build software for a living and for fun: small tools, data explorations and the occasional side project. This site collects the things I'm happiest with, plus an archive of everything else."
+  # The home page heading reads "<author>, <tagline>".
+  tagline = "crafting under the Cleveland Hills"
   photosURL = "https://flickr.com/photos/craigloftus/"
   githubURL = "https://github.com/craigloftus"
   email = "craig@bigpotato.co.uk"
@@ -26,6 +24,7 @@ disableKinds = ["taxonomy", "term"]
 [menus]
   [[menus.main]]
     name = "Archive"
+    identifier = "archive"
     pageRef = "/archive"
     weight = 10
   [[menus.main]]

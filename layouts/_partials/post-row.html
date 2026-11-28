@@ -1,9 +1,8 @@
-{{- /* One row in a list of posts/projects: date, title, summary, kind. */ -}}
-<li class="post-row{{ if eq .Section "projects" }} is-project{{ end }}">
-  <time class="row-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
+{{- /* One row in a list of posts and projects: date, title (projects are marked as such), summary. */ -}}
+<li class="post-row">
+  <time class="row-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan" }}<span class="row-year"> {{ .Date.Format "2006" }}</span></time>
   <div class="row-text">
-    <h3 class="row-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.link }} <span class="project-ext" aria-label="has an external site">↗</span>{{ end }}</h3>
+    <h3 class="row-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if eq .Section "projects" }} <span class="row-kind">project</span>{{ end }}</h3>
     {{- with .Params.summary }}<p class="row-summary">{{ . }}</p>{{ end }}
   </div>
-  <span class="row-kind">{{ if eq .Section "projects" }}project{{ else if eq .Section "recipes" }}recipe{{ else }}post{{ end }}</span>
 </li>

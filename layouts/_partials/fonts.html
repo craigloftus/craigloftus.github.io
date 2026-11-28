@@ -1,2 +1,7 @@
-{{- /* Webfont loading hook. The base design uses system fonts; design
-      variants override this partial to add <link>/@font-face preloads. */ -}}
+{{- /* Doves Type (the revived Doves Press face, typespec.co.uk), self-hosted.
+       The Text cut only, for headings too. One weight, no italic. */ -}}
+{{- $text := "fonts/doves/DovesTypeText-Regular.woff" | relURL -}}
+<link rel="preload" href="{{ $text }}" as="font" type="font/woff" crossorigin>
+<style>
+@font-face { font-family: "Doves Text"; src: url("{{ $text }}") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+</style>

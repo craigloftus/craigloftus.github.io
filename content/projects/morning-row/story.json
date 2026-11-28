@@ -1,0 +1,15 @@
+{
+  "ratio": "16 / 10",
+  "steps": [
+    { "image": "step-1-goal.jpg", "focus": 62,
+      "alt": "The Morning Row goal card over a low-poly river: four rower portraits with June selected, goal set to distance, target 500 m, and a Begin button",
+      "tap": [58.3, 76.2],
+      "text": "The goal card. Pick a rower, then just row, a distance, a time, or a session from British Rowing's eight-week Go Row plan. This one is 500 m." },
+    { "image": "step-2-rowing.jpg", "focus": 50,
+      "alt": "A single scull seen from behind the stern on a green river, the rower mid-drive with both blades in the water, a progress bar across the top and the finish gate in the distance",
+      "text": "Holding the space bar, 427 m into the 500 at 24 strokes a minute. The bar across the top fills as you go. The finish gate is the pale frame on the water ahead." },
+    { "image": "step-3-summary.jpg", "focus": 50,
+      "alt": "The summary card reading Well rowed, workout complete: distance 500 m, time 2:17.4, average split 2:17.4",
+      "text": "The summary card. 500 m from a standing start took 2:17.4 with the space bar held down the whole way." }
+  ]
+}

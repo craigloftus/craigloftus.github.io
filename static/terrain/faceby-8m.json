@@ -1,0 +1,82 @@
+{
+ "url": "faceby-8m.webp",
+ "width": 1024,
+ "height": 1024,
+ "bbox": [
+  445504.0,
+  499054.0,
+  453696.0,
+  507246.0
+ ],
+ "metres_per_px": 8.0,
+ "decode": "elevation = base + ((R * 256 + G) / 65535) * span",
+ "base": 34,
+ "span": 399,
+ "bits": 12,
+ "step_m": 0.097,
+ "min": 35.1,
+ "max": 431.2,
+ "landmarks": [
+  {
+   "name": "Faceby",
+   "kind": "village",
+   "E": 449600,
+   "N": 503150,
+   "elev": 109,
+   "fx": 0.5,
+   "fy": 0.5,
+   "inside": true
+  },
+  {
+   "name": "Carlton Bank",
+   "kind": "summit",
+   "E": 451933,
+   "N": 502587,
+   "elev": 408,
+   "fx": 0.7848,
+   "fy": 0.5687,
+   "inside": true
+  },
+  {
+   "name": "Whorlton",
+   "kind": "village",
+   "E": 448243,
+   "N": 502203,
+   "elev": 116,
+   "fx": 0.3344,
+   "fy": 0.6156,
+   "inside": true
+  },
+  {
+   "name": "Swainby",
+   "kind": "village",
+   "E": 447700,
+   "N": 502000,
+   "elev": 81,
+   "fx": 0.2681,
+   "fy": 0.6404,
+   "inside": true
+  },
+  {
+   "name": "Carlton in Cleveland",
+   "kind": "village",
+   "E": 450700,
+   "N": 504400,
+   "elev": 97,
+   "fx": 0.6343,
+   "fy": 0.3474,
+   "inside": true
+  },
+  {
+   "name": "Live Moor",
+   "kind": "moor",
+   "E": 451399,
+   "N": 501609,
+   "elev": 349,
+   "fx": 0.7196,
+   "fy": 0.6881,
+   "inside": true
+  }
+ ],
+ "attribution": "Contains Environment Agency information \u00a9 Environment Agency and/or database right. LIDAR Composite DTM 2022, Open Government Licence v3.0."
+}

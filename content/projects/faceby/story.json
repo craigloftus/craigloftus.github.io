@@ -1,0 +1,24 @@
+{
+  "ratio": "16 / 10",
+  "steps": [
+    { "image": "step-1-village.jpg",
+      "alt": "A 3D view of Faceby from the north-west: houses with red and grey roofs along a lane, labelled with their names, and the moor scarp rising behind",
+      "tap": [38.9, 95.8],
+      "focus": 56,
+      "text": "The opening view. The ground is Environment Agency LIDAR at 1 m, the houses and their names start from OpenStreetMap, and the row of buttons along the bottom is the tour." },
+    { "image": "step-2-church.jpg",
+      "alt": "The camera close to the church, which is highlighted in a lighter colour among the neighbouring houses, with a footpath drawn as a green dashed line in the foreground",
+      "tap": [60.3, 95.8],
+      "focus": 50,
+      "text": "Picking a stop flies the camera there and selects the building, here the church. The green dashes are a footpath." },
+    { "image": "step-3-carlton-bank.jpg",
+      "alt": "Fields and a beck in the foreground with the scarp of Carlton Bank across the skyline and the top end of the village at the lower right",
+      "tap": [70.2, 95.8],
+      "focus": 50,
+      "text": "Under Carlton Bank. The field boundaries, the plough lines and the beck are all in the LIDAR. Nothing here is drawn by hand." },
+    { "image": "step-4-township.jpg",
+      "alt": "A high view of the whole village as a small cluster of roofs in a wide sweep of fields, with the moor tops behind",
+      "focus": 53,
+      "text": "The last stop pulls back to the whole parish. The middle 4.1 km is at 1 m resolution and the moor tops around it, out to 8.2 km, are at 2 m." }
+  ]
+}

@@ -2,7 +2,15 @@
   <section class="not-found">
     <header class="page-head">
       <h1>Page not found</h1>
-      <p class="page-lede">There's nothing at this address. Try the <a href="{{ site.Home.RelPermalink }}">home page</a>, the <a href="{{ (site.GetPage "/archive").RelPermalink }}">archive</a> or the <a href="{{ (site.GetPage "/recipes").RelPermalink }}">recipes</a>.</p>
+      <p class="page-lede">There’s nothing at this&nbsp;address. Try the <a href="{{ site.Home.RelPermalink }}">home&nbsp;page</a>, the&nbsp;<a href="{{ (site.GetPage "/archive").RelPermalink }}">archive</a> <span class="nowrap">or the <a href="{{ (site.GetPage "/recipes").RelPermalink }}">recipes</a>.</span></p>
     </header>
+    <section class="recent" aria-labelledby="recent-heading">
+      <h2 id="recent-heading">Recently</h2>
+      <ol class="post-list">
+        {{- range first 5 (where site.RegularPages "Section" "in" (slice "blog" "projects")).ByDate.Reverse }}
+          {{ partial "post-row.html" . }}
+        {{- end }}
+      </ol>
+    </section>
   </section>
 {{ end }}

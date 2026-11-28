@@ -3,7 +3,7 @@
   <article class="archive">
     <header class="page-head">
       <h1>{{ .Title }}</h1>
-      <p class="page-lede">{{ len $all }} things since {{ (index (last 1 $all) 0).Date.Format "2006" }} — every project and post, newest first. Recipes live <a href="{{ (site.GetPage "/recipes").RelPermalink }}">on their own page</a>.</p>
+      <p class="page-lede">Every project and post since {{ (index (last 1 $all) 0).Date.Format "2006" }}, newest&nbsp;first. <span class="nowrap">Recipes live <a href="{{ (site.GetPage "/recipes").RelPermalink }}">on their own page</a>.</span></p>
     </header>
     {{ .Content }}
     {{- range $all.GroupByDate "2006" }}

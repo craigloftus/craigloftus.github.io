@@ -1,0 +1,18 @@
+{{- /*
+  The ridgeline drawing as a fixed backdrop: a poster, with the live canvas
+  over it once assets/js/hero.js has a frame. Expects a dict:
+    scene  — "home" or "about": which camera hero.js flies, and which poster
+    alt    — what the drawing shows
+  ?poster in the URL hides everything else so the render can be photographed
+  for the poster; ?y=1.5 shows the page as if scrolled that many screens down, for screenshots.
+*/ -}}
+{{- $wide := printf "terrain/ridgelines-%s.webp" .scene | relURL -}}
+{{- $tall := printf "terrain/ridgelines-%s-tall.webp" .scene | relURL -}}
+<script>if (location.search.indexOf('poster') > -1) document.documentElement.classList.add('poster');</script>
+<div class="drawing">
+  <picture>
+    <source media="(max-aspect-ratio: 1/1)" srcset="{{ $tall }}" width="800" height="1480">
+    <img class="drawing-poster" src="{{ $wide }}" width="1600" height="1000" decoding="async" alt="{{ .alt }}">
+  </picture>
+  <canvas class="drawing-canvas" aria-hidden="true" data-scene="{{ .scene }}" data-heightmap="{{ "terrain/faceby-8m.json" | relURL }}"></canvas>
+</div>
