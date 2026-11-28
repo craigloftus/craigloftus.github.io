@@ -1,18 +1,14 @@
 {{- /*
-  The ridgeline drawing as a fixed backdrop: a poster, with the live canvas
-  over it once assets/js/hero.js has a frame. Expects a dict:
-    scene  — "home" or "about": which camera hero.js flies, and which poster
-    alt    — what the drawing shows
-  ?poster in the URL hides everything else so the render can be photographed
-  for the poster; ?y=1.5 shows the page as if scrolled that many screens down, for screenshots.
+  The ridgeline drawing as a fixed backdrop: a canvas that assets/js/hero.js
+  draws into, fading in over the heather ground as soon as it has a frame.
+  Without WebGL2 (or JavaScript) the heather stays, plain. Expects a dict:
+    scene  — "home" or "about": which camera hero.js flies
+  The heightmap's decode settings are written into the page, so the only
+  request is the WebP itself, preloaded from the head (heightmap-preload.html).
+  ?y=1.5 shows the page as if scrolled that many screens down, for screenshots.
 */ -}}
-{{- $wide := printf "terrain/ridgelines-%s.webp" .scene | relURL -}}
-{{- $tall := printf "terrain/ridgelines-%s-tall.webp" .scene | relURL -}}
-<script>if (location.search.indexOf('poster') > -1) document.documentElement.classList.add('poster');</script>
+{{- $m := os.ReadFile "static/terrain/faceby-16m.json" | transform.Unmarshal -}}
+{{- $hm := dict "url" ("terrain/faceby-16m.webp" | absURL) "bbox" $m.bbox "base" $m.base "span" $m.span "min" $m.min "max" $m.max -}}
 <div class="drawing">
-  <picture>
-    <source media="(max-aspect-ratio: 1/1)" srcset="{{ $tall }}" width="800" height="1480">
-    <img class="drawing-poster" src="{{ $wide }}" width="1600" height="1000" decoding="async" alt="{{ .alt }}">
-  </picture>
-  <canvas class="drawing-canvas" aria-hidden="true" data-scene="{{ .scene }}" data-heightmap="{{ "terrain/faceby-8m.json" | relURL }}"></canvas>
+  <canvas class="drawing-canvas" aria-hidden="true" data-scene="{{ .scene }}" data-heightmap="{{ $hm | jsonify }}"></canvas>
 </div>

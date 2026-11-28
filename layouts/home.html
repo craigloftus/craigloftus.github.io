@@ -1,5 +1,5 @@
 {{ define "head" }}
-  <link rel="preload" as="image" href="{{ "terrain/ridgelines-home.webp" | relURL }}" type="image/webp" media="(min-aspect-ratio: 1/1)">
+  {{ partial "heightmap-preload.html" . }}
   {{- /* Set before first paint so the heading does not jump when hero.js loads. */}}
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-morph');</script>
 {{ end }}

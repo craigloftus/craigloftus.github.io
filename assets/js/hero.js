@@ -149,11 +149,10 @@ let api = null, dragging = false, chase = () => {};
 // For screenshots: ?y=1.5 shows the page as if scrolled one and a half screens
 // down, without scrolling (headless Chrome always captures from the top).
 const fake = parseFloat(new URLSearchParams(location.search).get('y'));
-const poster = root.classList.contains('poster');
 
 function onScroll() {
   const vh = window.innerHeight, y = fake ? fake * vh : window.scrollY;
-  const moving = !still.matches && !poster;
+  const moving = !still.matches;
   const top = rising ? rising.getBoundingClientRect().top + window.scrollY : vh;   // where the cards start, in the page
   // The lines dim as the cards cover them, with or without motion.
   // On a phone the cards fill the width and only slivers of drawing show beside them, so it recedes further.
@@ -162,7 +161,7 @@ function onScroll() {
   // Home: from when the cards enter at the bottom. About: its card starts part-way up the
   // screen with the drawing clear above it, so the lines are at full strength until it rises.
   const from = hero ? top - vh : Math.max(0, top - 0.5 * vh), over = hero ? 0.85 * vh : 0.35 * vh;
-  want.ink = poster ? 1 : 1 - dim * clamp((y - from) / over, 0, 1);
+  want.ink = 1 - dim * clamp((y - from) / over, 0, 1);
   // The bar's hairline: once the title has docked (home) or the page has moved (about).
   root.style.setProperty('--edge', (hero && moving ? clamp(y / (0.32 * vh), 0, 1) : clamp(y / 60, 0, 1)).toFixed(3));
   root.classList.toggle('is-morph', moving && !!hero);
@@ -230,7 +229,7 @@ async function draw(canvas, sets) {
   const weight = () => (0.3 + 0.2 * dpr) * clamp(window.innerWidth / 1600, 1, 1.45);
   const pinX = PIN.E - TILE.west;   // metres east of the tile's west edge, as the shader counts
   let pin = null;
-  if (sets.pin && !poster) {
+  if (sets.pin) {
     pin = document.createElement('span');
     pin.className = 'pin';
     pin.setAttribute('aria-hidden', 'true');
@@ -269,8 +268,8 @@ async function draw(canvas, sets) {
     return {
       uHead: sets.pin ? pinX - PULSE_FROM * (1 - travel) : -1e6,
       uRun: PULSE_FROM * travel,
-      uPulse: sets.pin && !poster ? clamp((1 - q) / 0.12, 0, 1) * clamp(q / 0.05, 0, 1) : 0,
-      uTrace: sets.pin && !poster ? 1 - covered : 0,   // the trail holds until the cards arrive, then goes with the pin
+      uPulse: sets.pin ? clamp((1 - q) / 0.12, 0, 1) * clamp(q / 0.05, 0, 1) : 0,
+      uTrace: sets.pin ? 1 - covered : 0,   // the trail holds until the cards arrive, then goes with the pin
       uInk: now.ink,
       // The pin comes in as the pulse arrives and bows out as the cards come up,
       // so it is never left stranded between two of them.
@@ -282,10 +281,9 @@ async function draw(canvas, sets) {
   };
 
   Object.assign(now, want);   // start where the page already is (a reload part-way down)
-  if (now.p > 0.01) stage.classList.add('is-instant');   // and then the poster is the wrong view: skip it
   const first = pulse();
   api = await mountTerrain(canvas, {
-    heightmap: canvas.dataset.heightmap,
+    heightmap: JSON.parse(canvas.dataset.heightmap),
     camera,
     exaggeration: 2.2,
     grid: 640,
@@ -305,9 +303,6 @@ async function draw(canvas, sets) {
       uHead: first.uHead, uRun: first.uRun, uPulse: first.uPulse, uTrace: first.uTrace, uInk: first.uInk,
     },
     onRender: (api) => {
-      // Once there is a frame the poster has done its job: hide it, so it can
-      // never show through from a different camera.
-      stage.classList.add('is-drawn');
       if (!pin) return;
       const at = api.project(PIN.E, PIN.N);
       const u = pulse();
@@ -317,7 +312,7 @@ async function draw(canvas, sets) {
       if (at) pin.style.transform = `translate(${at.x.toFixed(1)}px, ${at.y.toFixed(1)}px)`;
     },
   }).catch((err) => { console.error(err); return null; });
-  if (!api) return;   // no WebGL2: the poster stays
+  if (!api) return;   // no WebGL2: the heather ground stays, plain
   root.classList.add('is-live');
 
   // A damped follow that runs only while something is catching up.

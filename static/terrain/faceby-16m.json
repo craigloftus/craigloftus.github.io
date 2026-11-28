@@ -1,21 +1,21 @@
 {
- "url": "faceby-8m.webp",
- "width": 1024,
- "height": 1024,
+ "url": "faceby-16m.webp",
+ "width": 512,
+ "height": 512,
  "bbox": [
   445504.0,
   499054.0,
   453696.0,
   507246.0
  ],
- "metres_per_px": 8.0,
+ "metres_per_px": 16.0,
  "decode": "elevation = base + ((R * 256 + G) / 65535) * span",
  "base": 34,
- "span": 399,
- "bits": 12,
- "step_m": 0.097,
- "min": 35.1,
- "max": 431.2,
+ "span": 397,
+ "bits": 10,
+ "step_m": 0.388,
+ "min": 35.8,
+ "max": 430.6,
  "landmarks": [
   {
    "name": "Faceby",

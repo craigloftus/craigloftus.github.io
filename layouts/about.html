@@ -1,5 +1,5 @@
 {{ define "head" }}
-  <link rel="preload" as="image" href="{{ "terrain/ridgelines-about.webp" | relURL }}" type="image/webp" media="(min-aspect-ratio: 1/1)">
+  {{ partial "heightmap-preload.html" . }}
 {{ end }}
 
 {{ define "drawing" }}
@@ -17,8 +17,9 @@
         {{- if eq .MediaType.SubType "svg" }}
           <img src="{{ .RelPermalink }}" alt="Portrait of {{ site.Params.author }}" width="864" height="1152">
         {{- else }}
-          {{- $s := .Resize "480x q85" }}{{ $l := .Resize "960x q85" }}
-          <img src="{{ $s.RelPermalink }}" srcset="{{ $s.RelPermalink }} 480w, {{ $l.RelPermalink }} 960w" sizes="12rem" width="{{ $s.Width }}" height="{{ $s.Height }}" alt="Portrait of {{ site.Params.author }}">
+          {{- /* 2x for its 12rem column, but never wider than the original (upscaling only adds bytes). */}}
+          {{- $s := .Resize "480x webp q80" }}{{ $l := .Resize (printf "%dx webp q78" (int (math.Min .Width 960))) }}
+          <img src="{{ $s.RelPermalink }}" srcset="{{ $s.RelPermalink }} 480w, {{ $l.RelPermalink }} {{ $l.Width }}w" sizes="12rem" width="{{ $s.Width }}" height="{{ $s.Height }}" alt="Portrait of {{ site.Params.author }}">
         {{- end }}
       </figure>
       {{- end }}

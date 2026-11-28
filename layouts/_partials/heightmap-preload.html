@@ -1,0 +1,3 @@
+{{- /* Start the drawing's only download while the page is still parsing. It must
+       match hero.js's fetch() (same URL, CORS mode) for the browser to reuse it. */ -}}
+<link rel="preload" as="fetch" href="{{ "terrain/faceby-16m.webp" | absURL }}" crossorigin fetchpriority="high">

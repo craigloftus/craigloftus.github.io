@@ -54,7 +54,9 @@
                      On narrow screens the image is cropped to half its width, so it is drawn about twice as wide as the window. */}}
               {{- $ext := path.Ext $st.image }}
               {{- $hi := $page.Resources.Get (printf "%s@2x%s" (strings.TrimSuffix $ext $st.image) $ext) }}
-              <img src="{{ .RelPermalink }}"{{ with $hi }} srcset="{{ $img.RelPermalink }} {{ $img.Width }}w, {{ .RelPermalink }} {{ .Width }}w" sizes="(max-width: 40rem) 200vw, 92vw"{{ end }} alt="{{ $st.alt }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" decoding="async">
+              {{- /* Both served as WebP; the screenshots' originals stay in the bundle, unpublished. */}}
+              {{- $lo := .Process "webp q80" }}{{ with $hi }}{{ $hi = .Process "webp q74" }}{{ end }}
+              <img src="{{ $lo.RelPermalink }}"{{ with $hi }} srcset="{{ $lo.RelPermalink }} {{ $lo.Width }}w, {{ .RelPermalink }} {{ .Width }}w" sizes="(max-width: 40rem) 200vw, 92vw"{{ end }} alt="{{ $st.alt }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" decoding="async">
               {{- else }}
               {{- errorf "story.json in %s: image %q not found" $page.File.Path $st.image }}
               {{- end }}

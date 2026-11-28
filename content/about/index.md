@@ -2,6 +2,8 @@
 title: About
 description: Who Craig Loftus is and what he does.
 layout: about
+build:
+  publishResources: false   # the portrait is served resized; the original stays a source
 ---
 
 <!-- DRAFT COPY — Craig to polish. -->
@@ -24,5 +26,6 @@ start more projects than I finish.
 
 ## Colophon
 
-Built with [Hugo](https://gohugo.io/) and plain CSS, deployed from GitHub Actions to
+Set in Doves Type, Robert Green’s revival of the Doves Press type, used under licence from
+[Typespec](https://typespec.co.uk/). Built with [Hugo](https://gohugo.io/) and plain CSS, deployed from GitHub Actions to
 GitHub Pages. Text is licensed [CC&nbsp;BY-SA&nbsp;3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.en_GB).

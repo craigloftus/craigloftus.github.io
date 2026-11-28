@@ -139,17 +139,11 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 
 html:has(.has-drawing) { background: var(--heather); }
 .drawing { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: 0; background: var(--heather); overflow: hidden; }
-.drawing-poster, .drawing-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.drawing-poster { object-fit: cover; object-position: 50% 50%; }
-.drawing-canvas { visibility: hidden; }
-.drawing-canvas.is-ready { visibility: visible; animation: drawing-in 0.5s ease both; }
+/* The canvas fades in over the heather once it has its first frame (.is-ready,
+   from terrain3d.js). There is no poster underneath: nothing to swap, so nothing jumps. */
+.drawing-canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.drawing-canvas.is-ready { visibility: visible; animation: drawing-in 0.9s ease-out both; }
 @keyframes drawing-in { from { opacity: 0; } }
-/* Once the canvas has a frame (.is-drawn, from hero.js) and has faded in, the
-   poster goes: it is only the fallback, and must never show through. */
-.drawing.is-drawn picture { visibility: hidden; transition: visibility 0s 0.5s; }
-/* A reload part-way down the page: the poster is the wrong view, so no cross-fade. */
-.drawing.is-instant picture { visibility: hidden; transition: none; }
-.drawing.is-instant .drawing-canvas.is-ready { animation: none; }
 
 /* The pin: a warm dot with a soft glow, placed by hero.js on the row the
    pulse runs along. Its glow breathes slowly; not under reduced motion. */
@@ -168,8 +162,6 @@ html:has(.has-drawing) { background: var(--heather); }
 .is-live .has-drawing { cursor: grab; touch-action: pan-y; }
 .is-live .has-drawing :is(.card, .label, .topbar, .site-footer) { cursor: auto; touch-action: auto; }
 .is-live.is-dragging .has-drawing { cursor: grabbing; user-select: none; -webkit-user-select: none; }
-
-.poster :is(.topbar, .site-main, .site-footer) { visibility: hidden; }
 
 /* ---------- Cards: paper on the heather ---------- */
 

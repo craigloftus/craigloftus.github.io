@@ -3,7 +3,7 @@
     <p class="footer-copy">© 2006–{{ site.Lastmod.Year }} {{ site.Params.author }}, text <a rel="license" href="https://creativecommons.org/licenses/by-sa/3.0/deed.en_GB">CC&nbsp;BY-SA&nbsp;3.0</a></p>
     {{- if or .IsHome (eq .Layout "about") }}
     {{- /* One more line where there is a drawing: its attribution, read from the heightmap's own metadata. */}}
-    {{- with os.ReadFile "static/terrain/faceby-8m.json" | transform.Unmarshal }}
+    {{- with os.ReadFile "static/terrain/faceby-16m.json" | transform.Unmarshal }}
     <p class="footer-credit">The drawing is made from Environment Agency LIDAR. {{ replace (replace .attribution "© Environment Agency" "©&nbsp;Environment&nbsp;Agency") "Agency and/or" "Agency&nbsp;and/or" | safeHTML }}</p>
     {{- end }}
     {{- end }}

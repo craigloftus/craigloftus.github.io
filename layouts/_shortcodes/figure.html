@@ -1,0 +1,26 @@
+{{- /*
+  Replaces Hugo's built-in figure for page-bundle images, with the same markup:
+  served as WebP at the frame's width and twice that (never wider than the
+  original), with `link` pointing at the largest. Screenshots with text (PNG)
+  keep a higher quality. Params: src, alt, caption, link, class.
+  An image that is not in the bundle (a URL) is used as given.
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- $img := .Page.Resources.Get $src -}}
+<figure{{ with .Get "class" }} class="{{ . }}"{{ end }}>
+  {{- if $img }}
+    {{- $q := cond (eq $img.MediaType.SubType "png") 90 78 }}
+    {{- $s := $img.Resize (printf "%dx webp q%d" (int (math.Min $img.Width 920)) $q) }}
+    {{- $l := $img.Resize (printf "%dx webp q%d" (int (math.Min $img.Width 1840)) (sub $q 4)) }}
+    {{- $tag := printf `<img src="%s" srcset="%s %dw, %s %dw" sizes="(min-width: 50rem) 46rem, 92vw" width="%d" height="%d" alt="%s" loading="lazy" decoding="async">` $s.RelPermalink $s.RelPermalink $s.Width $l.RelPermalink $l.Width $s.Width $s.Height (.Get "alt") }}
+    {{- if .Get "link" }}<a href="{{ $l.RelPermalink }}">{{ $tag | safeHTML }}</a>{{ else }}{{ $tag | safeHTML }}{{ end }}
+  {{- else }}
+    {{- $tag := printf `<img src="%s" alt="%s" loading="lazy" decoding="async">` $src (.Get "alt") }}
+    {{- with .Get "link" }}<a href="{{ . }}">{{ $tag | safeHTML }}</a>{{ else }}{{ $tag | safeHTML }}{{ end }}
+  {{- end }}
+  {{- with .Get "caption" }}
+  <figcaption>
+    <p>{{ . | markdownify }}</p>
+  </figcaption>
+  {{- end }}
+</figure>

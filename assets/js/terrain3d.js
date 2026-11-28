@@ -1,5 +1,5 @@
 // terrain3d.js: a small, dependency-free WebGL2 renderer for the Faceby
-// LIDAR heightmap (static/terrain/faceby-8m.{webp,json}, built by
+// LIDAR heightmap (static/terrain/faceby-16m.{webp,json}, built by
 // scripts/terrain/terrain.py). One mesh, one camera, one draw call per pass,
 // and it only draws when something changes: on load, on resize, and when a
 // uniform is set. There is no animation loop unless the caller makes one.
@@ -32,7 +32,7 @@
 // Usage:
 //   import { mountTerrain } from './terrain3d.js';
 //   const api = await mountTerrain(canvas, {
-//     heightmap: '/terrain/faceby-8m.json',
+//     heightmap: '/terrain/faceby-16m.json',   // or the JSON's contents, inline
 //     camera: (aspect) => ({ eye: [E, N, metres], target: [E, N, metres], fov: 30 }),
 //       // optional: up (world vector, default sky; [0,0,-1] = north-up), hfov, maxFov.
 //       // A camera straight above its target works: it falls back to north-up.
@@ -42,7 +42,7 @@
 //   });
 //
 // Returns null (and leaves the canvas untouched) when WebGL2 is unavailable,
-// so the page should show a poster image underneath the canvas. Adds the class
+// so the page should have a plain ground behind the canvas. Adds the class
 // `is-ready` to the canvas after the first frame so CSS can fade it in.
 
 const SURFACE_VS = `#version 300 es
@@ -163,9 +163,11 @@ const norm = (a) => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / 
 
 // ------------------------------------------------------------------ loading
 
-async function loadHeightmap(jsonUrl) {
-  const meta = await (await fetch(jsonUrl)).json();
-  const url = new URL(meta.url, new URL(jsonUrl, location.href)).href;
+// `source` is the heightmap's JSON (a URL to fetch), or its contents already
+// in hand ({ url, bbox, base, span, min }), which saves a round trip.
+async function loadHeightmap(source) {
+  const meta = typeof source === 'string' ? await (await fetch(source)).json() : source;
+  const url = new URL(meta.url, typeof source === 'string' ? new URL(source, location.href) : location.href).href;
   const blob = await (await fetch(url)).blob();
   // colorSpaceConversion 'none' matters: any colour management would corrupt
   // the packed bytes. The PNG/WebP is RGB, so premultiplication is moot.
