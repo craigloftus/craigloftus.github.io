@@ -2,7 +2,20 @@
 {{- if not .IsHome }}{{ $title = printf "%s · %s" .Title site.Title }}{{ end -}}
 {{- $description := .Description | default (cond .IsPage (.Summary | plainify | truncate 160) site.Params.description) -}}
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{{- /* Icons and home-screen app. The heather tints mobile browser bars to match the
+       drawing and top bar; saved to a home screen the site opens without browser
+       chrome, and on iOS the drawing runs up behind the status bar (the top bar
+       pads itself by the safe-area inset, see main.css). */}}
+<meta name="theme-color" content="#2a2130">
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+<link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="{{ site.Title }}">
 <meta name="color-scheme" content="{{ site.Params.colorScheme | default "light" }}">
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">

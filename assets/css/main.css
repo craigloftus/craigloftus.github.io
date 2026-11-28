@@ -32,7 +32,7 @@
   --gutter: clamp(1.1rem, 5vw, 3.5rem);
   --radius-sm: 3px;
   --radius: 5px;        /* cards */
-  --bar-h: 3.5rem;      /* the fixed top bar */
+  --bar-h: calc(3.5rem + env(safe-area-inset-top, 0px));   /* the fixed top bar, taller by the status bar when the site runs from an iOS home screen */
   --shadow: 0 0 0 1px #ddd5d0;
 }
 
@@ -77,12 +77,14 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 
 .topbar-inner, .site-main, .footer-inner {
   width: 100%; max-width: calc(var(--wide) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter);
+  /* A phone on its side, with the drawing running under the notch: keep text clear of it. */
+  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px));
 }
 
 /* ---------- Top bar: fixed, the same on every page ---------- */
 
 .topbar { position: fixed; inset: 0 0 auto; z-index: 10; height: var(--bar-h); background: var(--heather); color: var(--line); }
-.topbar-inner { position: relative; z-index: 1; height: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding-top: 1.05rem; }
+.topbar-inner { position: relative; z-index: 1; height: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding-top: calc(1.05rem + env(safe-area-inset-top, 0px)); }
 .topbar a, .site-footer a, .label a { color: var(--line); text-decoration-color: color-mix(in srgb, var(--line) 55%, transparent); }
 .site-nav a, .site-footer a { text-decoration-color: color-mix(in srgb, var(--line) 28%, transparent); }   /* quiet, so the current one stands out */
 .topbar a:hover, .site-footer a:hover, .label a:hover { text-decoration-color: var(--line); }
@@ -217,7 +219,7 @@ body:not(.has-drawing) .project-card:has(:focus-visible) { outline-color: var(--
 /* ---------- Footer: heather, on every page ---------- */
 
 .site-footer { background: var(--heather); color: var(--line-2); font-size: 0.82rem; }
-.footer-inner { padding-top: 1.4rem; padding-bottom: 2.2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 1.8rem; align-items: baseline; }
+.footer-inner { padding-top: 1.4rem; padding-bottom: calc(2.2rem + env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 1.8rem; align-items: baseline; }
 .site-footer p { margin: 0; }
 .footer-credit { flex: 0 0 100%; max-width: 34rem; margin-inline-end: auto; text-wrap: balance; }
 @media (max-width: 40rem) { .site-footer .footer-credit { font-size: 0.74rem; margin-top: 0.5rem; } }
