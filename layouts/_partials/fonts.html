@@ -1,7 +1,8 @@
-{{- /* Doves Type (the revived Doves Press face, typespec.co.uk), self-hosted.
-       The Text cut only, for headings too. One weight, no italic. */ -}}
-{{- $text := "fonts/doves/DovesTypeText-Regular.woff" | relURL -}}
-<link rel="preload" href="{{ $text }}" as="font" type="font/woff" crossorigin>
+{{- /* Doves Type Text v5.96 (typespec.co.uk), self-hosted under a Typespec web
+       font licence: the WOFF2 exactly as Typespec supplied it, unmodified and
+       unrenamed. The Text cut only, for headings too. One weight, no italic. */ -}}
+{{- $text := "fonts/doves/DovesType-Text.woff2" | relURL -}}
+<link rel="preload" href="{{ $text }}" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face { font-family: "Doves Text"; src: url("{{ $text }}") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Doves Text"; src: url("{{ $text }}") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 </style>
