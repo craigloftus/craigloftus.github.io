@@ -17,7 +17,7 @@ Source for <https://craigloftus.net/>, built with [Hugo](https://gohugo.io/).
   `assets/css/story.css` by Hugo Pipes
 - `assets/js/terrain3d.js`, `assets/js/hero.js` — the ridgeline drawing on the
   home and about pages: a small WebGL2 renderer over a LIDAR heightmap of
-  Faceby in `static/terrain/`, cut by `scripts/terrain/terrain.py`
+  Faceby in `assets/terrain/` (published fingerprinted), cut by `scripts/terrain/terrain.py`
 - `hugo.toml` — site config (nav lives in `[menus.main]`, home-page copy in `[params]`)
 
 Blog posts and recipes publish at the site root (`/<filename>/`) to keep the

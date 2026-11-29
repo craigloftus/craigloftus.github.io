@@ -1,0 +1,5 @@
+{{- /* The drawing's heightmap, published under a content-hashed name (like the CSS
+       and JS) so a stale or half-downloaded copy in anyone's cache is never reused:
+       the URL changes only when the bytes do. Returns the resource. */ -}}
+{{- $r := resources.Get "terrain/faceby-16m.webp" | fingerprint "md5" -}}
+{{- return $r -}}

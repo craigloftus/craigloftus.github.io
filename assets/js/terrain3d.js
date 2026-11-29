@@ -1,5 +1,5 @@
 // terrain3d.js: a small, dependency-free WebGL2 renderer for the Faceby
-// LIDAR heightmap (static/terrain/faceby-16m.{webp,json}, built by
+// LIDAR heightmap (assets/terrain/faceby-16m.{webp,json}, built by
 // scripts/terrain/terrain.py). One mesh, one camera, one draw call per pass,
 // and it only draws when something changes: on load, on resize, and when a
 // uniform is set. There is no animation loop unless the caller makes one.
