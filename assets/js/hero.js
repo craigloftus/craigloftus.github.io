@@ -283,7 +283,7 @@ async function draw(canvas, sets) {
   Object.assign(now, want);   // start where the page already is (a reload part-way down)
   const first = pulse();
   api = await mountTerrain(canvas, {
-    heightmap: JSON.parse(canvas.dataset.heightmap),
+    heightmap: { ...JSON.parse(canvas.dataset.heightmap), blob: window.heightmapBlob },   // the download the page head started
     camera,
     exaggeration: 2.2,
     grid: 640,

@@ -168,10 +168,24 @@ const norm = (a) => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / 
 async function loadHeightmap(source) {
   const meta = typeof source === 'string' ? await (await fetch(source)).json() : source;
   const url = new URL(meta.url, typeof source === 'string' ? new URL(source, location.href) : location.href).href;
-  const blob = await (await fetch(url)).blob();
   // colorSpaceConversion 'none' matters: any colour management would corrupt
   // the packed bytes. The PNG/WebP is RGB, so premultiplication is moot.
-  const bmp = await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+  const decode = (blob) => createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+  const download = async (init) => {
+    const r = await fetch(url, init);
+    if (!r.ok) throw new Error(`terrain3d: heightmap ${r.status}`);
+    return r.blob();
+  };
+  // Use a download the page already started (meta.blob, a promise), if any. If
+  // that or its decode fails, fetch once more past every cache: a truncated or
+  // stale copy must not leave the drawing blank for good.
+  let bmp;
+  try {
+    bmp = await decode(await (meta.blob ?? download()));
+  } catch (err) {
+    console.warn('terrain3d: retrying the heightmap', err);
+    bmp = await decode(await download({ cache: 'reload' }));
+  }
   const c = document.createElement('canvas');
   c.width = bmp.width; c.height = bmp.height;
   const ctx = c.getContext('2d', { willReadFrequently: true, colorSpace: 'srgb' });
